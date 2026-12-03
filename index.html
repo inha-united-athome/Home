@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- 썸네일 제거. -->
+  <meta property="og:image" content="https://via.placeholder.com/1x1.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <!-- Home로 변경 -->
+  <title>Inha-United@Home</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/fullpage.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fullPage.js/4.0.20/fullpage.min.js"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    function setVh() {
+      const vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
+    setVh();
+    window.addEventListener('resize', setVh);
+    window.addEventListener('orientationchange', setVh);
+  </script>
+
+  <!-- 시각화 색 파란색으로 변경 -->
+  <style>
+    /* =========================================
+       1. CORE VARIABLES & RESET
+       ========================================= */
+    :root {
+      --vh: 1vh;
+      --primary-color: #0078ff;
+      --dark-color: #004c99;
+      --bg-gradient-header: linear-gradient(to bottom, #b5dbff 0%, #cce7ff 100%);
+      --bg-gradient-home: linear-gradient(to bottom, #cce7ff 0%, #ffffff 100%);
+    }
+    
+    * {
+      box-sizing: border-box;
+      font-family: 'Pretendard', sans-serif;
+      margin: 0; padding: 0;
+      word-break: keep-all;
+    }
+    
+    body {
+      background-color: #fff;
+      color: #333;
+    }
+
+    .fp-watermark { display: none !important; }
+    a { text-decoration: none; color: inherit; transition: 0.3s; }
+    ul { list-style: none; padding: 0; }
+    .fa-scholar::before { content: "\f19d"; }
+    .fa-homepage::before { content: "\f015"; }
+
+    /* =======================
+       Header
+       ======================= */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: clamp(60px, 8vh, 80px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 4vw, 40px);
+      background: var(--bg-gradient-header);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+    header h1 { font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 700; color: #000; }
+    nav a { margin-left: clamp(15px, 2vw, 25px); color: var(--dark-green); font-size: clamp(1rem, 1.5vw, 1.5rem); font-weight: 500; }
+    nav a:hover { color: var(--primary-color); }
+
+    @media (max-width: 900px) {
+      header { padding: 0 20px; justify-content: center; }
+      nav { display: none; }
+    }
+
+    /* =======================
+       Common Layout
+       ======================= */
+    .section {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: calc(var(--vh, 1vh) * 100); 
+      padding: 0 clamp(15px, 3vw, 20px);
+      padding-top: clamp(60px, 8vh, 80px); /* 헤더 높이 대응 */
+      padding-bottom: clamp(20px, 3vh, 40px);
+      position: relative;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    /* PC Layout Fixer Container - viewport 기반 */
+    .max-w-container {
+      width: 100%;
+      max-width: 95vw;
+      max-height: calc(100vh - clamp(80px, 12vh, 120px));
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section h1 {
+      font-size: clamp(1.6rem, 2.5vw, 3.2rem);
+      font-weight: 700;
+      margin-bottom: clamp(10px, 2vw, 30px); 
+      margin-top: 0;
+    }
+    
+    .section p.desc {
+      font-size: clamp(0.9rem, 1.1vw, 1.3rem);
+      max-width: 50vw;
+      margin: 0 auto clamp(15px, 3vh, 50px) auto; 
+      line-height: 1.5;
+      color: #555;
+    }
+
+    /* =======================
+       Home Section (팀 사진 배경 버전)
+       ======================= */
+    .home {
+      position: relative;
+      padding-top: 0;
+      overflow: hidden;
+    }
+    
+    .home::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('img/inha-united.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -1;
+    }
+
+    .home h1 { 
+      margin-bottom: clamp(10px, 2vh, 20px); 
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: #ffffff;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .home p { 
+      font-size: clamp(1rem, 2vw, 1.4rem); 
+      margin-bottom: clamp(20px, 4vh, 40px); 
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .home button {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: clamp(6px, 1vw, 8px);
+      padding: clamp(12px, 2vh, 16px) clamp(25px, 4vw, 40px);
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 120, 255, 0.3);
+    }
+    .home button:hover { 
+      background-color: var(--dark-color); 
+      transform: translateY(-2px);
+    }
+    
+    .home .max-w-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* clamp()로 자동 반응형 처리됨 */
+      /* =========================================
+       About Section (독립 섹션 스타일)
+       ========================================= */
+    .about {
+      padding-top: clamp(60px, 8vh, 80px) !important;
+      padding-bottom: clamp(20px, 3vh, 40px) !important;
+      background-color: #fff;
+      overflow: hidden !important;
+    }
+
+    .about .max-w-container {
+      max-height: calc(100vh - clamp(80px, 12vh, 120px));
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(15px, 3vw, 40px);
+      text-align: left;
+      width: 100%;
+      height: 100%;
+      max-height: calc(100vh - clamp(100px, 15vh, 150px));
+    }
+
+    .about-text { 
+      flex: 1; 
+      max-height: 100%;
+      overflow: visible;
+    }
+    .about-text h1 {
+      font-size: clamp(1.5rem, 3.5vh, 3rem) !important;
+      color: var(--dark-green);
+      margin-bottom: clamp(10px, 2vh, 25px) !important;
+      text-align: left !important;
+    }
+    .about-text p {
+      font-size: clamp(0.8rem, 1.8vh, 1.2rem);
+      line-height: 1.6;
+      color: #333;
+      margin-bottom: clamp(8px, 1.2vh, 15px);
+    }
+    .about-text .sub-desc { font-size: clamp(0.75rem, 1.5vh, 1rem); color: #666; }
+    
+    /* TDP 버튼 스타일 */
+    .tdp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: clamp(10px, 1.5vh, 20px);
+      padding: clamp(8px, 1.2vh, 14px) clamp(16px, 2vw, 28px);
+      background: var(--primary-color);
+      color: #fff;
+      font-size: clamp(0.75rem, 1.4vh, 1rem);
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 120, 255, 0.3);
+    }
+    .tdp-btn:hover {
+      background: var(--dark-color);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 120, 255, 0.4);
+    }
+    .tdp-btn i {
+      font-size: 1.1em;
+    }
+
+    .about-image { 
+      flex: 1.2; 
+      width: 100%;
+      max-width: 45vw;
+      max-height: calc(100vh - clamp(120px, 18vh, 180px));
+      position: relative;
+    }
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      border-radius: clamp(10px, 1.5vh, 20px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+      object-fit: cover;
+    }
+
+    .about-slider {
+      width: 100%;
+      height: clamp(200px, 55vh, 450px);
+      max-height: calc(100vh - clamp(140px, 20vh, 200px));
+      border-radius: clamp(10px, 1.5vh, 20px);
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+
+    /* fade 효과에서 슬라이드가 컨테이너를 꽉 채우도록 강제 */
+    .about-slider .swiper-slide {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .about-slider img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* 영역에 맞게 꽉 채움 */
+      object-position: center center;
+      display: block;
+    }
+
+    /* 슬라이더 점(Pagination) 색상 변경 */
+    .about-slider .swiper-pagination-bullet-active {
+      background: var(--primary-color);
+    }
+
+      /* =========================================
+       [Mobile] 모바일 전용 레이아웃 최적화 
+       ========================================= */
+    @media (max-width: 900px) {
+      /* 1. Home 모바일 패딩 축소 */
+      .home .max-w-container {
+        padding-top: 30vh; /* 모바일에서는 조금 덜 밀어내기 */
+        padding-left: 0;
+      }
+      .home h1 { font-size: 2.5rem; }
+      .home p { font-size: 1.1rem; }
+
+      /* 2. About 모바일 레이아웃 */
+      .about {
+        padding-top: 80px !important;
+        justify-content: flex-start !important;
+        overflow-y: auto !important; /* 내용 넘치면 스크롤 */
+        height: auto !important;
+        min-height: 100vh;
+      }
+      .about .max-w-container {
+        max-height: none; /* 높이 제한 해제 */
+      }
+      .about-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+        max-height: none; /* 높이 제한 해제 */
+      }
+      .about-text {
+        overflow: visible;
+      }
+      .about-text h1 {
+        font-size: 2.2rem !important;
+        margin-bottom: 15px !important;
+        text-align: center !important;
+      }
+      .about-text p {
+        font-size: 1rem;
+        padding: 0 10px;
+      }
+
+      /* 3. About 슬라이더 모바일 높이 - 비율 기반 */
+      .about-image {
+        width: 100%;
+        max-width: 100%;
+        order: -1; /* 사진을 글보다 위로 올리고 싶다면 사용 (선택) */
+      }
+      .about-slider {
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%; /* 16:9 비율 유지 (9/16 = 0.5625) */
+        position: relative;
+        max-height: 40vh;
+        margin-bottom: 15px;
+      }
+      .about-slider .swiper-wrapper {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .about-slider .swiper-slide {
+        width: 100% !important;
+        height: 100% !important;
+      }
+      .about-slider img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center; /* 중앙 기준 크롭 */
+      }
+    }
+
+    /* =======================
+       Team Section (Slider)
+       ======================= */
+    .team { 
+      background-color: #f9f9f9; 
+      width: 100%; 
+      padding-top: clamp(60px, 8vh, 80px) !important;
+    }
+
+    .team .max-w-container {
+      max-height: calc(100vh - clamp(80px, 10vh, 100px));
+      justify-content: flex-start;
+      padding-top: clamp(10px, 2vh, 20px);
+    }
+    
+    .team h2 {
+        font-size: clamp(1.1rem, 2.2vh, 1.8rem);
+        margin-bottom: clamp(8px, 1.5vh, 20px);
+        color: var(--dark-green);
+        margin-top: clamp(5px, 1vh, 10px);
+    }
+
+    .slider-wrapper {
+      position: relative;
+      width: 100%;
+      padding: 0 clamp(20px, 4vw, 50px); 
+      margin-bottom: clamp(10px, 2vh, 30px);
+      max-height: clamp(200px, 35vh, 350px);
+    }
+
+    .swiper.team-slider {
+      width: 100%;
+      padding: clamp(8px, 1.5vh, 20px) clamp(5px, 1vw, 10px) clamp(20px, 3vh, 40px) clamp(5px, 1vw, 10px);
+      overflow: hidden;
+      max-height: clamp(180px, 32vh, 320px);
+    }
+
+    .team-member {
+      background: #ffffff;
+      border-radius: clamp(10px, 1vw, 22px);
+      padding: clamp(10px, 1.2vw, 24px) clamp(8px, 0.8vw, 18px);
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      width: clamp(130px, 12vw, 240px); 
+      height: clamp(170px, 20vw, 300px); 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .team-member:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15); }
+    
+    .team-member img {
+      width: clamp(50px, 5.5vw, 100px); 
+      height: clamp(50px, 5.5vw, 100px);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(0, 120, 255, 0.35);
+      margin-bottom: clamp(5px, 1vh, 10px);
+    }
+    .team-member h3 { font-size: clamp(0.8em, 1vw, 1.2em); font-weight: 600; margin: clamp(2px, 0.3vw, 6px) 0; }
+    .team-member p { color: #666; font-size: clamp(0.7em, 0.85vw, 1em); margin-bottom: clamp(5px, 0.6vw, 12px); }
+
+    .social-icons { display: flex; justify-content: center; gap: clamp(5px, 1vh, 10px); }
+    .social-icons a { color: #999; font-size: clamp(0.8em, 1.3vh, 1.1em); }
+    .social-icons a:hover { color: var(--primary-color); transform: scale(1.2); }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      width: clamp(30px, 4vh, 40px); 
+      height: clamp(30px, 4vh, 40px);
+      color: var(--primary-color);
+      background: rgba(255,255,255,0.8);
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+    .swiper-button-prev:after, 
+    .swiper-button-next:after { font-size: clamp(0.9rem, 1.5vh, 1.2rem); font-weight: bold; }
+    
+    @media (min-width: 901px) {
+      .swiper.team-slider {
+        height: auto; 
+        min-height: 320px;
+      }
+      .swiper-slide {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .slider-wrapper { padding: 0; }
+      .swiper-button-next, .swiper-button-prev { display: none; }
+      
+      .swiper.team-slider {
+        height: auto; 
+        padding-bottom: 40px;
+      }
+      .swiper-slide {
+        height: auto !important;
+        width: auto !important;
+        display: flex;
+        justify-content: center;
+      }
+      .team-member {
+        width: 260px;
+        height: auto; 
+        min-height: 240px; 
+        padding: 30px 20px; 
+      }
+    }
+      /* =========================================
+       Team Section (Intro Layout + Sliders)
+       ========================================= */
+    /* .team { 
+      background-color: #f9f9f9; 
+      width: 100%; 
+      padding-top: 100px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      height: auto !important;
+      min-height: 100vh;
+    }
+
+    .people-intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+      width: 100%;
+      margin-bottom: 50px;
+      text-align: left; 
+    }
+
+    .people-text { flex: 1; }
+    .people-text h1 {
+      font-size: 3rem !important;
+      color: var(--dark-green);
+      margin-bottom: 20px !important;
+      text-align: left !important;
+    }
+    .people-text p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .people-text .sub-desc { font-size: 1rem; color: #666; }
+
+    .people-image { flex: 1.2; }
+    .people-image img {
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      object-fit: cover;
+    }
+
+    .team-title {
+      width: 100%;
+      text-align: left !important;
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: var(--dark-green);
+      border-left: 5px solid var(--primary-color);
+      padding-left: 15px;
+      margin-top: 20px;
+    }
+
+    .slider-wrapper {
+      position: relative;
+      width: 100%;
+      padding: 0 50px; 
+      margin-bottom: 40px;
+    }
+
+    .swiper.team-slider {
+      width: 100%;
+      padding: 20px 10px 50px 10px;
+      overflow: hidden;
+    }
+
+    .team-member {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 20px 15px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      width: 200px; 
+      height: 260px; 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .team-member:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15); }
+    
+    .team-member img {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(0, 120, 255, 0.35);
+      margin-bottom: 10px;
+    }
+    .team-member h3 { font-size: 1.1em; font-weight: 600; margin: 5px 0; }
+    .team-member p { color: #666; font-size: 0.9em; margin-bottom: 10px; }
+
+    .social-icons { display: flex; justify-content: center; gap: 10px; }
+    .social-icons a { color: #999; font-size: 1.1em; }
+    .social-icons a:hover { color: var(--primary-color); transform: scale(1.2); }
+
+    .swiper-button-prev, .swiper-button-next {
+      width: 40px; height: 40px;
+      color: var(--primary-color);
+      background: rgba(255,255,255,0.8);
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+    .swiper-button-prev:after, .swiper-button-next:after { font-size: 1.2rem; font-weight: bold; }
+    
+    @media (min-width: 901px) {
+      .swiper.team-slider { min-height: 320px; }
+      .swiper-slide { display: flex; justify-content: center; align-items: center; }
+    }
+
+    /* =========================================
+       [반응형] 모바일 설정 (900px 이하)
+       ========================================= */
+    @media (max-width: 900px) {
+      .team { padding-top: 80px !important; }
+      
+      .people-intro {
+        flex-direction: column; /* 위아래로 쌓기 */
+        text-align: center;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+      .people-text h1 {
+        font-size: 2.2rem !important;
+        text-align: center !important;
+      }
+      .people-image { width: 100%; }
+
+      .team-title {
+        text-align: center !important;
+        border-left: none;
+        padding-left: 0;
+      }
+      
+      .slider-wrapper { padding: 0; }
+      .swiper-button-next, .swiper-button-prev { display: none; }
+      .swiper.team-slider { padding-bottom: 40px; }
+      .swiper-slide { width: auto !important; display: flex; justify-content: center; }
+      .team-member { width: 260px; height: auto; min-height: 240px; padding: 30px 20px; }
+    } */
+
+    /* =======================
+       Research Section
+       ======================= */
+    .section[data-anchor="research"] {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important; 
+      padding-top: clamp(60px, 7vh, 75px) !important; 
+      padding-bottom: clamp(10px, 1.5vh, 20px) !important;
+    }
+
+    .section[data-anchor="research"] h1 {
+      flex-shrink: 0;
+      margin-top: 0 !important;
+      margin-bottom: clamp(8px, 1vh, 14px) !important;
+      font-size: clamp(1.3rem, 2.2vh, 2rem);
+    }
+
+    .section[data-anchor="research"] .max-w-container {
+      width: 100% !important;
+      max-width: 90vw !important;
+      margin: 0 auto;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0,120,255,0.15) transparent;
+    }
+    .section[data-anchor="research"] .max-w-container::-webkit-scrollbar { width: 3px; }
+    .section[data-anchor="research"] .max-w-container::-webkit-scrollbar-track { background: transparent; }
+    .section[data-anchor="research"] .max-w-container::-webkit-scrollbar-thumb { background: rgba(0,120,255,0.15); border-radius: 2px; }
+
+    /* 연도 헤더 */
+    .year-header {
+      font-size: clamp(0.8rem, 1.3vh, 1rem);
+      font-weight: 700;
+      color: var(--primary-color);
+      background: linear-gradient(to right, rgba(0,120,255,0.1), rgba(255,255,255,0.95));
+      padding: clamp(3px, 0.5vh, 6px) clamp(10px, 1.5vh, 16px);
+      margin-top: clamp(4px, 0.6vh, 8px);
+      margin-bottom: clamp(3px, 0.4vh, 6px);
+      border-radius: 4px;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .year-header:first-of-type { margin-top: 0; }
+
+    /* BibTeX 스타일 출판물 */
+    .pub-item {
+      width: 100%;
+      margin-bottom: clamp(2px, 0.3vh, 4px);
+      padding: clamp(4px, 0.5vh, 6px) clamp(8px, 1vh, 12px);
+      background: #fff;
+      transition: 0.2s;
+      display: flex;
+      align-items: baseline;
+      text-align: left;
+      border-radius: 3px;
+      font-size: clamp(0.68rem, 1vh, 0.85rem);
+      line-height: 1.45;
+    }
+    .pub-item:hover {
+      background: #f5f9ff;
+    }
+    
+    .pub-number {
+      color: var(--primary-color);
+      font-weight: 700;
+      margin-right: clamp(6px, 0.8vh, 10px);
+      flex-shrink: 0;
+      min-width: 24px;
+    }
+    
+    .pub-content {
+      flex: 1;
+      color: #444;
+    }
+    
+    .pub-authors-inline {
+      color: #666;
+    }
+    
+    .pub-title-inline {
+      font-weight: 600;
+      color: #222;
+    }
+    
+    .pub-venue-inline {
+      font-style: italic;
+      color: var(--primary-color);
+    }
+    
+    .pub-year-inline {
+      color: #888;
+    }
+    
+    .pub-links-inline {
+      margin-left: clamp(4px, 0.5vh, 6px);
+    }
+    
+    .pub-links-inline a {
+      color: var(--primary-color);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9em;
+    }
+    .pub-links-inline a:hover { 
+      text-decoration: underline;
+    }
+    
+    @media (min-width: 901px) {
+      .section[data-anchor="research"] .max-w-container {
+        max-width: 85vw !important; 
+      }
+    }
+    
+    /* [모바일] Research 섹션 스크롤 보장 */
+    @media (max-width: 900px) {
+      .section[data-anchor="research"] {
+        height: auto !important;
+        min-height: 100vh;
+        padding-bottom: 40px !important;
+      }
+      .section[data-anchor="research"] .max-w-container {
+        max-height: calc(100vh - 120px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 30px;
+      }
+    }
+
+    /* =======================
+       GitHub Section
+       ======================= */
+    .section[data-anchor="github"] {
+      background-color: #f9f9f9;
+      padding-top: clamp(60px, 7vh, 75px) !important;
+    }
+    
+    .section[data-anchor="github"] h1 {
+      margin-bottom: clamp(15px, 2vh, 25px);
+    }
+    
+    .github-container {
+      width: 100%;
+      max-width: 90vw;
+      margin: 0 auto;
+      padding: 0 clamp(60px, 5vw, 80px);
+    }
+    
+    .github-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(16px, 1.5vw, 32px);
+    }
+    
+    .repo-card {
+      background: #fff;
+      border-radius: clamp(10px, 0.8vw, 18px);
+      padding: clamp(18px, 1.8vw, 36px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      border-left: 3px solid var(--primary-color);
+    }
+    
+    .repo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 120, 255, 0.15);
+    }
+    
+    .repo-header {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 1vh, 10px);
+      margin-bottom: clamp(8px, 1vh, 12px);
+    }
+    
+    .repo-header i {
+      font-size: clamp(1.2rem, 2vh, 1.6rem);
+      color: var(--primary-color);
+    }
+    
+    .repo-header h3 {
+      font-size: clamp(0.9rem, 1vw, 1.3rem);
+      font-weight: 600;
+      color: #222;
+      margin: 0;
+    }
+    
+    .repo-card p {
+      font-size: clamp(0.78rem, 0.85vw, 1.05rem);
+      color: #666;
+      line-height: 1.6;
+      flex: 1;
+      margin-bottom: clamp(12px, 1vw, 22px);
+    }
+    
+    .repo-card a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-color);
+      font-size: clamp(0.72rem, 1.1vh, 0.88rem);
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    
+    .repo-card a:hover {
+      text-decoration: underline;
+    }
+    
+    .repo-card a i {
+      font-size: 0.9em;
+    }
+
+    .repo-coming-soon {
+      color: #999 !important;
+      font-weight: 600;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .github-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: clamp(15px, 2vh, 25px);
+      padding: clamp(10px, 1.5vh, 14px) clamp(20px, 3vw, 32px);
+      background: var(--primary-color);
+      color: #fff !important;
+      font-size: clamp(0.8rem, 1.3vh, 1rem);
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 120, 255, 0.3);
+    }
+    .github-more-btn:hover {
+      background: var(--dark-color);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 120, 255, 0.4);
+    }
+    
+    @media (max-width: 900px) {
+      .github-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .github-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =======================
+       Open Source & Media
+       ======================= */
+    .opensource { background-color: #fff; }
+    .opensource p.link-text { font-size: 1.3rem; margin-top: 30px; }
+    .opensource a { color: var(--primary-color); font-weight: 600; text-decoration: underline; }
+
+    /* Media Section */
+    .media { background-color: #fff; }
+    .media a { color: var(--primary-color); font-weight: 600; }
+    
+    /* .video-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap; 
+      gap: 4vw; 
+      margin-top: 30px;
+      width: 100%;
+      max-width: 1200px; 
+      padding: 10px; 
+    }
+    
+    .media video {
+      width: 30%; 
+      min-width: 280px; 
+      max-width: 360px; 
+      max-height: 55vh; 
+      aspect-ratio: 9 / 16; 
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      background: #000;
+      transition: transform 0.3s;
+      display: block; 
+    }
+    .media video:hover { transform: scale(1.02); }
+
+    @media (max-width: 900px) {
+      .video-container { gap: 20px; flex-direction: row; }
+      .media video { width: 45%; min-width: 160px; max-width: 300px; max-height: 50vh; }
+    }
+    @media (max-width: 480px) {
+      .video-container { flex-direction: column; }
+      .media video { width: 80%; margin-bottom: 20px; }
+    } */
+
+    /* 기존 video-container 스타일을 media-grid로 변경 및 확장 */
+    /*.media-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap; 
+      gap: 2vw; /* 간격을 약간 조절 */
+       /*margin-top: 30px;
+      width: 100%;
+      max-width: 1200px; 
+      padding: 10px; 
+    } */
+    .media-slider {
+      width: 100%;
+      max-width: 90vw;
+      margin: clamp(15px, 2.5vh, 30px) auto;
+      overflow: hidden;
+      max-height: calc(100vh - clamp(150px, 22vh, 220px));
+      padding: 0 clamp(60px, 5vw, 80px);
+    }
+
+    .media-slider .swiper-wrapper {
+      align-items: center;
+    }
+
+    /* 공통 카드 */
+    .media-item {
+      height: clamp(280px, 55vh, 480px);
+      max-height: calc(100vh - clamp(180px, 25vh, 250px));
+      width: auto;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    /* 스와이프 투명 오버레이 - 평소에는 클릭 통과, 스와이프 중에만 활성화 */
+    .media-item .swipe-overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none; /* 클릭/탭을 아래 콘텐츠에 전달 */
+    }
+    
+    /* 이미지 / mp4 */
+    .media-item img,
+    .media-item video {
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    
+    /* ★ 유튜브만 가로형 강제 */
+    .media-item.youtube {
+      width: calc(clamp(350px, 45vh, 520px) * 16 / 9);
+      max-width: 90vw;
+    }
+    
+    /* iframe은 카드에 꽉 차게 */
+    .media-item.youtube iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* [모바일] Media 사이즈 균일화 */
+    @media (max-width: 768px) {
+      .media-slider {
+        max-height: calc(100vh - 140px);
+      }
+      
+      .media-item {
+        height: clamp(200px, 40vh, 300px);
+      }
+      
+      .media-item.youtube {
+        width: calc(clamp(200px, 40vh, 300px) * 16 / 9);
+        max-width: 85vw;
+      }
+      
+      /* 세로 비디오도 높이 맞춤 */
+      .media-item video,
+      .media-item img {
+        max-height: clamp(200px, 40vh, 300px);
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .media-item {
+        height: clamp(180px, 35vh, 250px);
+      }
+    
+      .media-item.youtube {
+        width: calc(clamp(180px, 35vh, 250px) * 16 / 9);
+        max-width: 90vw;
+      }
+      
+      .media-item video,
+      .media-item img {
+        max-height: clamp(180px, 35vh, 250px);
+      }
+    }
+
+    /* =======================
+       Contact Section
+       ======================= */
+    .contact {
+      width: 100%;
+      min-height: 100vh;
+      padding: 100px 20px 20px; 
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom, #ffffff 0%, #ffffff 60%, #cce7ff 100%);
+    }
+    
+    .contact-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1600px;
+      height: 100%;
+      min-height: 50vh;
+    }
+    
+    .contact-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 40px;
+      width: 100%;
+    }
+    .contact-top h1 { margin-bottom: 20px; }
+    
+    .footer-info {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      text-align: center;
+      margin-top: 50px; 
+    }
+    .footer-info a {
+      font-weight: 600;
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .lab-logos {
+      width: 100%;
+      display: flex;
+      justify-content: center; 
+      align-items: center; 
+      gap: 50px; 
+      flex-wrap: wrap;
+      margin-top: auto; 
+      padding-top: 20px;
+    }
+    
+    .lab-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #333;
+      transition: transform 0.3s;
+    }
+    .lab-link:hover { transform: translateY(-5px); color: var(--primary-color); }
+    
+    .lab-link img {
+      height: 100px; 
+      width: auto;
+      object-fit: contain; 
+      margin-bottom: 12px;
+      opacity: 0.9;
+      transition: 0.3s;
+    }
+    .lab-link img:hover { opacity: 1; transform: scale(1.05); }
+    .lab-link span { font-size: 1.1rem; font-weight: 600; color: #555; }
+    
+    .lab-link img.rcv-logo { height: 100px; } 
+    .lab-link img.sparo-logo { height: 80px; } 
+    .lab-link img.artemis-logo { height: 120px; } 
+    .lab-link img.rils-logo { height: 160px; } 
+
+    /* =========================================
+       [Mobile] Mobile Layout Fixes 
+       ========================================= */
+    @media (max-width: 900px) {
+      .slider-wrapper { padding: 0; }
+      .swiper-button-next, .swiper-button-prev { display: none; }
+
+      .section { padding: 80px 20px; }
+      .section.opensource { background-color: #fff !important; min-height: auto !important; padding-bottom: 60px; }
+      
+      .section.team {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        padding-top: 80px !important; 
+        padding-bottom: 60px !important;
+        height: auto !important;
+        min-height: 100vh;
+      }
+      .section p.desc { width: 100% !important; white-space: normal !important; margin-bottom: 30px; padding: 0 10px; }
+      
+      .section.team .fp-tableCell {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        height: auto !important;
+      }
+
+      /* 1. 슬라이더 영역 여백 및 잘림 방지 */
+      .swiper.team-slider {
+        width: 100%;
+        padding-bottom: 40px;
+        padding-left: 20px;  /* 왼쪽 시작 여백 */
+        padding-right: 20px; /* 오른쪽 끝 여백 */
+        overflow: visible !important; /* 그림자 잘림 방지 */
+      }
+      
+      /* [추가] 슬라이더 내부 강제 왼쪽 정렬 (오른쪽 쏠림 방지) 
+      .swiper-wrapper {
+        justify-content: flex-start !important;
+      }*/
+      
+      /* 2. 카드 크기 고정 (핵심: 너비를 줄이고 고정해야 슬라이드 됨) */
+      .team-member {
+        width: 160px;       /* PC 200px -> 160px로 고정 */
+        height: auto; 
+        min-height: 200px;
+        margin: 0;          /* 불필요한 마진 제거 */
+      }
+      
+      .team-member img {
+        width: 65px; height: 65px; /* 이미지 축소 */
+        margin-bottom: 8px;
+        object-fit: cover; /* 원형 프로필 비율 유지 */
+        aspect-ratio: 1 / 1; /* 정사각형 비율 강제 */
+      }
+      .team-member h3 { font-size: 0.95em; margin: 4px 0; }
+      .team-member p { font-size: 0.8em; margin-bottom: 5px; }
+
+      /* 3. 슬라이드 래퍼 설정 (내용물 크기에 맞춤) */
+      .swiper-slide {
+        width: auto !important; /* 화면 꽉 차지 않고 카드 크기만큼만 차지 */
+        display: flex;
+        justify-content: center;
+      }
+      
+      .contact { 
+        padding-top: 60px !important; padding-bottom: 40px !important; 
+        display: flex !important; align-items: center; justify-content: center;
+      }
+      .contact-container { height: auto !important; justify-content: center !important; gap: 40px; }
+      .footer-info { margin-top: 20px !important; margin-bottom: 20px !important; }
+      
+      /* 모바일 로고 그리드 */
+      .lab-logos {
+        display: grid; 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 40px 15px; 
+        width: 100%;
+        max-width: 400px; 
+        margin-top: 30px !important;
+        padding-bottom: 20px;
+      }
+      
+      .lab-link {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end; 
+      }
+
+      .lab-link img {
+        height: 70px; 
+        width: 100%; 
+        object-fit: contain; 
+        object-position: center bottom; 
+        margin-bottom: 10px;
+      }
+      
+      .lab-link span { font-size: 1rem; }
+
+      /* 모바일 로고 개별 미세 조정 */
+      .lab-link img.sparo-logo { padding: 5px; }
+      .lab-link img.rcv-logo { 
+         height: 70px; 
+         transform: scale(1.3); 
+         transform-origin: center bottom;
+         margin-bottom: 15px; 
+      }
+      .lab-link img.artemis-logo {
+         height: 55px !important; 
+         border-radius: 6px;
+         margin-bottom: 15px;
+      }
+      .lab-link img.rils-logo { transform: scale(1.1); }
+    }
+
+    /* =======================
+       Vertical Floating Bar (Left)
+       ======================= */
+    .vertical-float-bar {
+      position: fixed;
+      left: clamp(16px, 2vw, 28px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .vertical-float-bar .vfb-line {
+      width: clamp(1.5px, 0.15vw, 3px);
+      height: clamp(20px, 2.5vh, 40px);
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 1px;
+    }
+
+    .vertical-float-bar .vfb-icons {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 1.2vw, 18px);
+      padding: clamp(10px, 1.2vw, 18px) 0;
+    }
+
+    .vertical-float-bar .vfb-icons a {
+      width: clamp(36px, 3.2vw, 56px);
+      height: clamp(36px, 3.2vw, 56px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1rem, 1.1vw, 1.5rem);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    /* 개별 아이콘 색상 — Home 섹션 (어두운 배경) */
+    .vertical-float-bar .vfb-icons a[aria-label="GitHub"]   { color: #111; }
+    .vertical-float-bar .vfb-icons a[aria-label="YouTube"]  { color: #ff4444; }
+    .vertical-float-bar .vfb-icons a[aria-label="Email"]    { color: #4dabff; }
+
+    .vertical-float-bar .vfb-icons a:hover {
+      transform: scale(1.12);
+      background: rgba(255, 255, 255, 0.32);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* TDP: 흰색 아이콘 (GitHub와 반전) */
+    .vertical-float-bar .vfb-icons .tdp-icon {
+      width: clamp(22px, 2vw, 36px);
+      height: auto;
+      filter: brightness(0) invert(1);
+      transition: filter 0.3s ease;
+    }
+
+    /* 다른 섹션에서는 색상 변경 */
+    .vertical-float-bar.dark-mode .vfb-line {
+      background: rgba(0, 0, 0, 0.15);
+    }
+    .vertical-float-bar.dark-mode .vfb-icons a {
+      background: rgba(0, 0, 0, 0.06);
+      border-color: rgba(0, 0, 0, 0.12);
+    }
+    /* GitHub: 밝은 배경에서 흰색 배경으로 통일 */
+    .vertical-float-bar.dark-mode .vfb-icons a[aria-label="GitHub"]   { color: #111; }
+    .vertical-float-bar.dark-mode .vfb-icons a[aria-label="YouTube"]  { color: #e02020; }
+    .vertical-float-bar.dark-mode .vfb-icons a[aria-label="Email"]    { color: #1a7fd6; }
+
+    /* TDP: 밝은 배경에서 검정 아이콘 (GitHub 흰색과 반전) */
+    .vertical-float-bar.dark-mode .vfb-icons .tdp-icon {
+      filter: brightness(0);
+    }
+    .vertical-float-bar.dark-mode .vfb-icons a:hover {
+      transform: scale(1.12);
+      background: rgba(0, 0, 0, 0.1);
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+    .vertical-float-bar.dark-mode .vfb-icons a:hover .tdp-icon {
+      filter: brightness(0);
+    }
+
+    @media (max-width: 900px) {
+      .vertical-float-bar {
+        display: none;
+      }
+    }
+
+    /* =======================
+       FullPage Navigation (Right dots & tooltips)
+       ======================= */
+    #fp-nav ul li a span,
+    .fp-slidesNav ul li a span {
+      background: rgba(255, 255, 255, 0.7) !important;
+      transition: background 0.3s ease;
+    }
+    #fp-nav ul li a.active span,
+    .fp-slidesNav ul li a.active span {
+      background: #fff !important;
+    }
+    #fp-nav ul li .fp-tooltip {
+      color: #fff;
+      transition: color 0.3s ease;
+    }
+
+    /* 밝은 배경 섹션용 */
+    body.nav-dark #fp-nav ul li a span,
+    body.nav-dark .fp-slidesNav ul li a span {
+      background: rgba(0, 0, 0, 0.25) !important;
+    }
+    body.nav-dark #fp-nav ul li a.active span,
+    body.nav-dark .fp-slidesNav ul li a.active span {
+      background: #333 !important;
+    }
+    body.nav-dark #fp-nav ul li .fp-tooltip {
+      color: #333;
+    }
+
+    /* =======================
+       Mobile Floating Bar
+       ======================= */
+    .mobile-fab {
+      display: none;
+    }
+    @media (max-width: 900px) {
+      .mobile-fab {
+        display: flex;
+        position: fixed;
+        bottom: clamp(16px, 3vh, 24px);
+        right: clamp(12px, 2vw, 20px);
+        z-index: 200;
+        gap: clamp(8px, 1.5vw, 14px);
+        flex-direction: column;
+      }
+      .mobile-fab a {
+        width: clamp(40px, 10vw, 54px);
+        height: clamp(40px, 10vw, 54px);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(1.1rem, 3vw, 1.4rem);
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+      }
+      .mobile-fab a:active {
+        transform: scale(0.92);
+      }
+      .mobile-fab.dark-mode a {
+        color: #333;
+        background: rgba(0, 0, 0, 0.06);
+        border-color: rgba(0, 0, 0, 0.12);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vertical Floating Bar -->
+  <div class="vertical-float-bar" id="verticalFloatBar">
+    <div class="vfb-line"></div>
+    <div class="vfb-icons">
+      <a href="Inha_United_Team_Description_Paper.pdf" target="_blank" aria-label="TDP" title="Team Description Paper"><img src="img/tdp.png" alt="TDP" class="tdp-icon"></a>
+      <a href="https://github.com/inha-united-athome" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://www.youtube.com/@Inha-United_Home" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="mailto:inharobocuphome@gmail.com" aria-label="Email" title="Email"><i class="fas fa-envelope"></i></a>
+    </div>
+    <div class="vfb-line"></div>
+  </div>
+
+  <!-- Mobile Floating Bar -->
+  <div class="mobile-fab">
+    <a href="https://github.com/inha-united-athome" target="_blank" rel="noopener noreferrer" class="fab-github" aria-label="GitHub">
+      <i class="fab fa-github"></i>
+    </a>
+    <a href="https://www.youtube.com/@Inha-United_Home" target="_blank" rel="noopener noreferrer" class="fab-youtube" aria-label="YouTube">
+      <i class="fab fa-youtube"></i>
+    </a>
+  </div>
+
+  <!-- 상위 헤더 구현 파트 -->
+  <header>
+    <h1>Inha-United@Home</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a> <!-- About 섹션 추가 -->
+      <a href="#team">People</a>
+      <a href="#research">Publication</a>
+      <a href="#media">Media</a>
+      <a href="#contact">Contact</a>
+      <!-- GitHub 내부 탭으로 이동 -->
+      <a href="https://github.com/inha-united-athome" target="_blank"><i class="fab fa-github"></i></a>
+      <!-- 실제 youtube 링크 -->
+      <a href="https://www.youtube.com/@Inha-United_Home" target="_blank"><i class="fab fa-youtube"></i></a>
+    </nav>
+  </header>
+
+  <div id="fullpage">
+
+    <section class="section home" data-anchor="home">
+      <div class="max-w-container">
+        <h1>Welcome!</h1>
+        <p>We are <b>Inha-United@Home</b> 🏠</p>
+        <p>A newly founded RoboCup @Home team from Inha University (2025).</p>
+        <button onclick="location.href='#about'">Learn More</button>
+      </div>
+    </section>
+
+    <!-- about section 추가 -->
+    <section class="section about" data-anchor="about">
+      <div class="max-w-container about-content">
+        <div class="about-text">
+          <h1>About Inha-United</h1>
+          <p>Inha-United@Home is a collaborative team from four major robotics and AI laboratories at Inha University.</p>
+          <p class="sub-desc">We bring together expertise in perception, localization, control, and strategy to create the next generation of service robots.</p>
+          <a href="Inha_United_Team_Description_Paper.pdf" target="_blank" class="tdp-btn"><i class="fas fa-file-pdf"></i> Team Description Paper</a>
+          <a href="https://github.com/inha-united-athome" target="_blank" class="tdp-btn" style="margin-left: 12px;"><i class="fab fa-github"></i>GitHub</a>
+          <a href="https://www.youtube.com/@Inha-United_Home" target="_blank" class="tdp-btn" style="margin-left: 12px;"><i class="fab fa-youtube"></i>YouTube</a>
+        </div>
+        <!-- swiper로 변경해서 이미지 넘어가게끔 구현 -->
+        <div class="about-image">
+          <div class="swiper about-slider">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <img src="img/inha-united.jpg" alt="Inha-United Team Photo 1">
+              </div>
+              <div class="swiper-slide">
+                <img src="img/team_home1.jpg" alt="Inha-United Team Photo 2">
+              </div>
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" data-anchor="team">
+      <div class="max-w-container">
+        
+        <h2>Principal Investigator</h2>
+        <div class="slider-wrapper">
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+          
+          <div class="swiper team-slider advisor-slider">
+            <div class="swiper-wrapper">
+              
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=uN8XRMQAAAAJ&citpid=3" alt="Inwook Shim" onerror="this.src='https://via.placeholder.com/90?text=IS'" />
+                  <h3>Inwook Shim</h3>
+                  <p>Professor</p>
+                  <div class="social-icons">
+                      <a href="https://github.com/inugi00" target="_blank"><i class="fab fa-github"></i></a>
+                      <!--<a href="https://kr.linkedin.com/in/inwook-shim-59a597114" target="_blank"><i class="fab fa-linkedin"></i></a>-->
+                      <a href="mailto:iwshim@inha.ac.kr"><i class="fas fa-envelope"></i></a>
+                      <a href="https://scholar.google.com/citations?user=uN8XRMQAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                      <a href="https://rcv-inha.notion.site/webhome" target="_blank"><i class="fas fa-home"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=W5MOKWIAAAAJ&citpid=2" alt="Younggun Cho" onerror="this.src='https://via.placeholder.com/90?text=YC'" />
+                  <h3>Younggun Cho</h3>
+                  <p>Professor</p>
+                  <div class="social-icons">
+                      <a href="https://github.com/sparo-lab" target="_blank"><i class="fab fa-github"></i></a>
+                      <!--<a href="https://kr.linkedin.com/in/younggun-cho-392799116" target="_blank"><i class="fab fa-linkedin"></i></a>-->
+                      <a href="mailto:yg.cho@inha.ac.kr"><i class="fas fa-envelope"></i></a>
+                      <a href="https://scholar.google.com/citations?user=W5MOKWIAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                      <a href="https://sparolab.github.io" target="_blank"><i class="fas fa-home"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=1lbPybMAAAAJ&citpid=3" alt="Junwoo Jang" onerror="this.src='https://via.placeholder.com/90?text=JJ'" />
+                  <h3>Junwoo Jang</h3>
+                  <p>Professor</p>
+                  <div class="social-icons">
+                      <a href="https://github.com/Artemis-inha" target="_blank"><i class="fab fa-github"></i></a>
+                      <a href="mailto:junwoo@inha.ac.kr"><i class="fas fa-envelope"></i></a>
+                      <a href="https://scholar.google.com/citations?user=1lbPybMAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                      <a href="https://artemis-inha.github.io/" target="_blank"><i class="fas fa-home"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="https://media.licdn.com/dms/image/v2/D5603AQGrAIBlHg5KCQ/profile-displayphoto-shrink_200_200/B56ZV7n8KJGUAY-/0/1741535822803?e=2147483647&v=beta&t=K1kG55kvd55i8zy0tO0tqMIQgItrRwUywE8A7AIqLvI" alt="Woojin Ahn" onerror="this.src='https://via.placeholder.com/90?text=WA'" />
+                  <h3>Woojin Ahn</h3>
+                  <p>Professor</p>
+                  <div class="social-icons">
+                      <a href="https://github.com/wjahn" target="_blank"><i class="fab fa-github"></i></a>
+                      <!--<a href="https://www.linkedin.com/in/woojin-ahn-4a7a431b9" target="_blank"><i class="fab fa-linkedin"></i></a>-->
+                      <a href="mailto:wjahn@inha.ac.kr"><i class="fas fa-envelope"></i></a>
+                      <a href="https://scholar.google.com/citations?user=4Q-TY8YAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                      <a href="https://wjahn.github.io/rils/" target="_blank"><i class="fas fa-home"></i></a>
+                  </div>
+                </div>
+              </div>
+
+            </div> 
+            <div class="swiper-pagination"></div>
+          </div> 
+        </div> 
+
+        <h2>Team Member</h2>
+        <div class="slider-wrapper">
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+          
+          <div class="swiper team-slider member-slider">
+            <div class="swiper-wrapper">
+              
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="img/lmh.webp" alt="Minho Lee" onerror="this.src='https://via.placeholder.com/90?text=ML'" />
+                  <h3>Minho Lee</h3>
+                  <p>Team Leader</p>
+                  <div class="social-icons">
+                    <a href="https://github.com/minho0" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/minho-lee-144ba6379/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:mhlee00@inha.edu"><i class="fas fa-envelope"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="https://sparolab.github.io/img/people/master/%EC%A1%B0%EB%8F%99%EC%A7%84_%EC%A6%9D%EB%AA%85%EC%82%AC%EC%A7%84.jpg" alt="Dongjin Cho" onerror="this.src='https://via.placeholder.com/90?text=DC'" />
+                  <h3>Dongjin Cho</h3>
+                  <p>MS Student</p>
+                  <div class="social-icons">
+                    <a href="https://github.com/dongjineee" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/dongineee" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:d22g66@inha.edu"><i class="fas fa-envelope"></i></a>
+                    <a href="https://scholar.google.com/citations?hl=en&user=dE64iRYAAAAJ" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="https://sparolab.github.io/img/people/master/%EC%9D%B4%EB%AF%BC%ED%98%B8_%EC%A6%9D%EB%AA%85%EC%82%AC%EC%A7%84.jpg" alt="Minho Lee" onerror="this.src='https://via.placeholder.com/90?text=ML'" />
+                  <h3>Minho Lee</h3>
+                  <p>MS Student</p>
+                  <div class="social-icons">
+                    <a href="https://github.com/iminolee" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/iminolee" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:mino@inha.edu"><i class="fas fa-envelope"></i></a>
+                    <a href="https://scholar.google.com/citations?user=96AEAd0AAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                    <a href="https://roboxiv.com/" target="_blank"><i class="fas fa-home"></i></a>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="img/kjt.jpg" alt="Jungtae Kim" onerror="this.src='https://via.placeholder.com/90?text=JK'" />
+                  <h3>Jungtae Kim</h3>
+                  <p>Undergraduate</p>
+                  <div class="social-icons">
+                    <a href="https://github.com/JungtaeKim02" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="mailto:buttontg@naver.com"><i class="fas fa-envelope"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="img/lsh.jpg" alt="Sanghyun Lee" onerror="this.src='https://via.placeholder.com/90?text=SL'" />
+                  <h3>Sanghyun Lee</h3>
+                  <p>Undergraduate</p>
+                  <div class="social-icons">
+                    <a href="https://github.com/sanghyun819" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="mailto:12202900@inha.edu"><i class="fas fa-envelope"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="img/pgw.jpg" alt="Gunwoo Park" onerror="this.src='https://via.placeholder.com/90?text=GP'" />
+                  <h3>Gunwoo Park</h3>
+                  <p>Undergraduate</p>
+                  <div class="social-icons">
+                    <a href="https://github.com/PGW63" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="mailto:adgjl06@inha.edu"><i class="fas fa-envelope"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="img/jwk.jpg" alt="Wonhyuk Jung" onerror="this.src='https://via.placeholder.com/90?text=WJ'" />
+                  <h3>Wonhyuk Jung</h3>
+                  <p>Undergraduate</p>
+                  <div class="social-icons">                        
+                    <a href="https://github.com/RB3159" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="mailto:rebullu3159@inha.edu"><i class="fas fa-envelope"></i></a>
+                  </div>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="team-member">
+                  <img src="img/hjh.jpg" alt="Jihyun Han" onerror="this.src='https://via.placeholder.com/90?text=JH'" />
+                  <h3>Jihyun Han</h3>
+                  <p>Undergraduate</p>
+                  <div class="social-icons">
+                    <a href="https://github.com/han-jihyun" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="mailto:jhjhjh0122@inha.edu"><i class="fas fa-envelope"></i></a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" data-anchor="research">
+      <h1>Publications</h1>
+      <div class="max-w-container">
+        
+        <h3 class="year-header">2025</h3>
+        <div class="pub-item"><span class="pub-number">[1]</span><span class="pub-content"><span class="pub-authors-inline">G. Lee et al.,</span> "<span class="pub-title-inline">MSG-Loc: Multi-Label Likelihood-based Semantic Graph Matching for Object-Level Global Localization</span>," <span class="pub-venue-inline">RA-L</span>, 2025. <span class="pub-links-inline"><a href="https://sparolab.github.io/research/msg-loc" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[2]</span><span class="pub-content"><span class="pub-authors-inline">J. Lee et al.,</span> "<span class="pub-title-inline">Freeze-Frame with StaticNeRF: Uncertainty-Guided NeRF Map Reconstruction in Dynamic Scenes</span>," <span class="pub-venue-inline">RA-L</span>, 2025. <span class="pub-links-inline"><a href="https://sparolab.github.io/research/staticnerf/" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[3]</span><span class="pub-content"><span class="pub-authors-inline">S.-G. Park et al.,</span> "<span class="pub-title-inline">REPLAY: Robot Embodiment via Intent-aware Policy Imitation by Replicating Human Demonstrations from Video</span>," <span class="pub-venue-inline">IJCAS</span>, 2025.</span></div>
+        <div class="pub-item"><span class="pub-number">[4]</span><span class="pub-content"><span class="pub-authors-inline">W.-J. Ahn et al.,</span> "<span class="pub-title-inline">Practical Mixed Palletizing Manipulator System: Incorporating Practical RL and Configuration-Space Motion Planning</span>," <span class="pub-venue-inline">T-ASE</span>, 2025. <span class="pub-links-inline"><a href="https://ieeexplore.ieee.org/document/11270909" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[5]</span><span class="pub-content"><span class="pub-authors-inline">W.-J. Ahn et al.,</span> "<span class="pub-title-inline">OffSim: Offline Simulator for Model-based Offline Inverse Reinforcement Learning</span>," <span class="pub-venue-inline">arXiv</span>, 2025. <span class="pub-links-inline"><a href="https://arxiv.org/abs/2510.15495" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[6]</span><span class="pub-content"><span class="pub-authors-inline">G. Kang et al.,</span> "<span class="pub-title-inline">Uni-Mapper: Unified Mapping Framework for Multi-modal LiDARs in Complex and Dynamic Environments</span>," <span class="pub-venue-inline">T-IV</span>, 2025. <span class="pub-links-inline"><a href="https://sparolab.github.io/research/uni_mapper/" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[7]</span><span class="pub-content"><span class="pub-authors-inline">J. Shin et al.,</span> "<span class="pub-title-inline">Registration beyond Points: General Affine Subspace Alignment via Geodesic Distance on Grassmann Manifold</span>," <span class="pub-venue-inline">ICCV</span>, 2025. <span class="pub-links-inline"><a href="https://openaccess.thecvf.com/content/ICCV2025/html/Shin_Registration_beyond_Points_General_Affine_Subspace_Alignment_via_Geodesic_Distance_ICCV_2025_paper.html" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[8]</span><span class="pub-content"><span class="pub-authors-inline">J. Jang, M. Ghaffari,</span> "<span class="pub-title-inline">Contrastive Learning in NMPC Behavior Cloning for Generalized Trajectory Tracking of Marine Vehicles</span>," <span class="pub-venue-inline">J. Oceanic Eng.</span>, 2025. <span class="pub-links-inline"><a href="https://ieeexplore.ieee.org/abstract/document/11072715" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[9]</span><span class="pub-content"><span class="pub-authors-inline">J. Bai, I. Shim,</span> "<span class="pub-title-inline">SceneAware: Scene-Constrained Pedestrian Trajectory Prediction with LLM-Guided Walkability</span>," <span class="pub-venue-inline">arXiv</span>, 2025. <span class="pub-links-inline"><a href="https://arxiv.org/abs/2506.14144" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[10]</span><span class="pub-content"><span class="pub-authors-inline">T. Kathuria et al.,</span> "<span class="pub-title-inline">Learning Implicit Social Navigation Behavior using Deep Inverse Reinforcement Learning</span>," <span class="pub-venue-inline">RA-L</span>, 2025. <span class="pub-links-inline"><a href="https://ieeexplore.ieee.org/abstract/document/10947583" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[11]</span><span class="pub-content"><span class="pub-authors-inline">S.-G. Park et al.,</span> "<span class="pub-title-inline">TARG: Tree of Action-Reward Generation with Large Language Model for Cabinet Opening with Manipulator</span>," <span class="pub-venue-inline">IJCAS</span>, 2025. <span class="pub-links-inline"><a href="https://link.springer.com/article/10.1007/s12555-024-0528-6" target="_blank">[Paper]</a></span></span></div>
+        
+        <h3 class="year-header">2024</h3>
+        <div class="pub-item"><span class="pub-number">[12]</span><span class="pub-content"><span class="pub-authors-inline">S. Shin et al.,</span> "<span class="pub-title-inline">Close Imitation of Expert Retouching for Black-and-White Photography</span>," <span class="pub-venue-inline">CVPR</span>, 2024. <span class="pub-links-inline"><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Shin_Close_Imitation_of_Expert_Retouching_for_Black-and-White_Photography_CVPR_2024_paper.html" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[13]</span><span class="pub-content"><span class="pub-authors-inline">J. Jang et al.,</span> "<span class="pub-title-inline">Efficient Data Collection Strategy for Modeling the Dynamics of Floating Robotic Vehicles Using Neural Networks</span>," <span class="pub-venue-inline">J. Intell. Robot. Syst.</span>, 2024. <span class="pub-links-inline"><a href="https://link.springer.com/article/10.1007/s10846-024-02183-3" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[14]</span><span class="pub-content"><span class="pub-authors-inline">M. Lee et al.,</span> "<span class="pub-title-inline">Dynamic Multi-Object Analysis Using Particles for Social Navigation</span>," <span class="pub-venue-inline">ICCAS</span>, 2024. <span class="pub-links-inline"><a href="https://ieeexplore.ieee.org/document/10773378" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[15]</span><span class="pub-content"><span class="pub-authors-inline">J. Park et al.,</span> "<span class="pub-title-inline">Salience-guided Ground Factor for Robust Localization of Delivery Robots in Complex Urban Environments</span>," <span class="pub-venue-inline">ICRA</span>, 2024. <span class="pub-links-inline"><a href="https://sparolab.github.io/research/salient-ground-feature/" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[16]</span><span class="pub-content"><span class="pub-authors-inline">W.-J. Ahn et al.,</span> "<span class="pub-title-inline">Style Blind Domain Generalized Semantic Segmentation via Covariance Alignment and Semantic Consistence Contrastive Learning</span>," <span class="pub-venue-inline">CVPR</span>, 2024. <span class="pub-links-inline"><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Ahn_Style_Blind_Domain_Generalized_Semantic_Segmentation_via_Covariance_Alignment_and_CVPR_2024_paper.pdf" target="_blank">[Paper]</a></span></span></div>
+        
+        <h3 class="year-header">2023</h3>
+        <div class="pub-item"><span class="pub-number">[17]</span><span class="pub-content"><span class="pub-authors-inline">J. Seo et al.,</span> "<span class="pub-title-inline">Learning Off-road Terrain Traversability with Self-supervisions Only</span>," <span class="pub-venue-inline">RA-L</span>, 2023. <span class="pub-links-inline"><a href="https://ieeexplore.ieee.org/abstract/document/10146445" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[18]</span><span class="pub-content"><span class="pub-authors-inline">J. Jang et al.,</span> "<span class="pub-title-inline">Convex Geometric Trajectory Tracking using Lie Algebraic MPC for Autonomous Marine Vehicles</span>," <span class="pub-venue-inline">RA-L</span>, 2023. <span class="pub-links-inline"><a href="https://ieeexplore.ieee.org/abstract/document/10301632" target="_blank">[Paper]</a></span></span></div>
+        <div class="pub-item"><span class="pub-number">[19]</span><span class="pub-content"><span class="pub-authors-inline">J. Seo et al.,</span> "<span class="pub-title-inline">Scate: A Scalable Framework for Self-supervised Traversability Estimation in Unstructured Environments</span>," <span class="pub-venue-inline">RA-L</span>, 2023. <span class="pub-links-inline"><a href="https://ieeexplore.ieee.org/abstract/document/10007922" target="_blank">[Paper]</a></span></span></div>
+        
+        <h3 class="year-header">~2022</h3>
+        <div class="pub-item"><span class="pub-number">[20]</span><span class="pub-content"><span class="pub-authors-inline">G. Bae et al.,</span> "<span class="pub-title-inline">Slide: Self-supervised Lidar De-snowing through Reconstruction Difficulty</span>," <span class="pub-venue-inline">ECCV</span>, 2022. <span class="pub-links-inline"><a href="https://link.springer.com/chapter/10.1007/978-3-031-19842-7_17" target="_blank">[Paper]</a></span></span></div>
+        
+      </div>
+    </section>
+    
+    <!-- GitHub Repositories -->
+    <section class="section" data-anchor="github">
+      <h1>GitHub Repositories</h1>
+      <div class="github-container">
+        <div class="github-grid">
+          <div class="repo-card">
+            <div class="repo-header">
+              <i class="fab fa-github"></i>
+              <h3>inha-rby1-dataset</h3>
+            </div>
+            <p>Inha-United real-world RB-Y1 humanoid demonstration dataset for diverse manipulation tasks.</p>
+            <a href="https://github.com/inha-united-athome/inha-rby1-dataset" target="_blank"><i class="fab fa-github"></i>View Repository</a>
+          </div>
+          
+          <div class="repo-card">
+            <div class="repo-header">
+              <i class="fab fa-github"></i>
+              <h3>inha-BT</h3>
+            </div>
+            <p>Behavior Tree framework for RB-Y1 task planning and execution in domestic service scenarios.</p>
+            <a href="https://github.com/inha-united-athome/inha_bt" target="_blank"><i class="fab fa-github"></i>View Repository</a>
+          </div>
+          
+          <div class="repo-card">
+            <div class="repo-header">
+              <i class="fab fa-github"></i>
+              <h3>inha-GraspGen</h3>
+            </div>
+            <p>Grasp generation module for robust and adaptive robotic grasping in domestic environments.</p>
+            <a href="https://github.com/inha-united-athome/GraspGen_inha" target="_blank"><i class="fab fa-github"></i>View Repository</a>
+          </div>
+          
+          <div class="repo-card">
+            <div class="repo-header">
+              <i class="fab fa-github"></i>
+              <h3>rby1-isaacsim-ros2</h3>
+            </div>
+            <p>RB-Y1 simulation environment in NVIDIA Isaac Sim with ROS 2 integration.</p>
+            <a href="https://github.com/inha-united-athome/rby1-isaacsim-ros2" target="_blank"><i class="fab fa-github"></i>View Repository</a>
+          </div>
+          
+          <div class="repo-card">
+            <div class="repo-header">
+              <i class="fab fa-github"></i>
+              <h3>rby1-mujoco-ros2</h3>
+            </div>
+            <p>RB-Y1 simulation environment in MuJoCo with ROS 2 integration.</p>
+            <a href="https://github.com/inha-united-athome/rby1-mujoco-ros2" target="_blank"><i class="fab fa-github"></i>View Repository</a>
+          </div>
+          
+          <div class="repo-card">
+            <div class="repo-header">
+              <i class="fab fa-github"></i>
+              <h3>rby1_LIBERO</h3>
+            </div>
+            <p>LIBERO benchmark integration for RB-Y1 manipulation tasks and policy learning.</p>
+            <a href="https://github.com/inha-united-athome/rby1_LIBERO" target="_blank"><i class="fab fa-github"></i>View Repository</a>
+          </div>
+        </div>
+        <a href="https://github.com/orgs/inha-united-athome/repositories" target="_blank" class="github-more-btn"><i class="fab fa-github"></i> View More on GitHub <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+    
+    <!-- Media / Robots -->
+    <section class="section media" data-anchor="media">
+      <h1>Media</h1>
+
+      <div class="max-w-container">
+        <p class="desc">
+          Our Robots:
+          <a href="https://www.rainbow-robotics.com/en_rby1"
+             target="_blank"
+             rel="noopener noreferrer">
+            RB-Y1 from Rainbow Robotics
+          </a>
+        </p>
+
+        <!-- Swiper Media Slider -->
+        <div class="media-slider swiper">
+          <div class="swiper-wrapper">
+
+            <!-- Image -->
+            <!--<div class="swiper-slide media-item">
+              <img
+                src="twoK1_seatdown.jpeg"
+                alt="Robot Photo"
+                onerror="this.src='https://via.placeholder.com/360x640?text=Robot+Photo'">
+            </div>-->
+
+            <!-- YouTube -->
+            <div class="swiper-slide media-item youtube">
+              <div class="swipe-overlay"></div>
+              <iframe
+                src="https://www.youtube.com/embed/99DyjNcgdy8"
+                title="Robot demo video"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+
+          <!-- Pagination -->
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" data-anchor="contact">
+      <div class="max-w-container contact-container">
+        <div class="contact-top">
+          <h1>Contact</h1>
+          <div class="footer-info">
+            <!-- 주소 변경 필요 -->
+            <p>📧 <a href="mailto:inharobocuphome@gmail.com">inharobocuphome@gmail.com</a></p>
+            <p>📍 Inha University, 100 Inha-ro, Michuhol-gu, Incheon, South Korea</p>
+          </div>
+        </div>
+
+        <div class="lab-logos">
+          <a href="https://sparolab.github.io" target="_blank" class="lab-link">
+            <img src="img/sparo.png" alt="Sparo Lab" class="sparo-logo" onerror="this.src='https://via.placeholder.com/80'">
+            <span>SPARO Lab</span>
+          </a>
+          <a href="https://rcv-inha.notion.site/webhome" target="_blank" class="lab-link">
+            <img src="img/RCVLAB.png" alt="RCV Lab" class="rcv-logo" onerror="this.src='https://via.placeholder.com/80?text=RCV'">
+            <span>RCV Lab</span>
+          </a>
+          <a href="https://artemis-inha.github.io/" target="_blank" class="lab-link">
+            <img src="https://artemis-inha.github.io/assets/images/logo.jpg" alt="Artemis Lab" onerror="this.src='https://via.placeholder.com/80?text=Artemis'">
+            <span>ARTEMIS Lab</span>
+          </a>
+          <a href="https://wjahn.github.io/rils/" target="_blank" class="lab-link">
+            <img src="https://rils.inha.ac.kr/assets/images/logo_inha.png" alt="RILS Lab" onerror="this.src='https://via.placeholder.com/80?text=RILS'">
+            <span>RILS Lab</span>
+          </a>
+        </div>
+
+        <p style="margin-top:40px; font-size:11px; color:#888; text-align:center;">
+          About <a href="https://athome.robocup.org/" target="_blank" style="color:#888; text-decoration:underline;">RoboCup@Home</a>
+        </p>
+
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // 1. FullPage.js Init
+    const darkSections = ['home']; // 어두운 배경 섹션
+    const floatBar = document.getElementById('verticalFloatBar');
+    const mobileFab = document.querySelector('.mobile-fab');
+
+    new fullpage('#fullpage', {
+      autoScrolling: true,
+      scrollOverflow: true,
+      fitToSection: false,
+      anchors: ['home', 'about', 'team', 'research', 'github', 'media', 'contact'],
+      navigationTooltips: ['Home', 'About', 'People', 'Publication', 'GitHub', 'Media', 'Contact'],
+      navigation: true,
+      showActiveTooltip: true,
+      credits: { enabled: false },
+      // normalScrollElements: '.swiper, .video-container, .research-list',
+      normalScrollElements: '.swiper, .media-grid, .research-list',
+      afterLoad: function(origin, destination) {
+        if (darkSections.includes(destination.anchor)) {
+          floatBar.classList.remove('dark-mode');
+          mobileFab.classList.remove('dark-mode');
+          document.body.classList.remove('nav-dark');
+        } else {
+          floatBar.classList.add('dark-mode');
+          mobileFab.classList.add('dark-mode');
+          document.body.classList.add('nav-dark');
+        }
+      },
+    });
+
+    // 2. Swiper Slider Init
+
+    // PC Responsive Settings (여기서만 Grid 적용!)
+    const pcBreakpoint = {
+        901: {
+            slidesPerView: 5,
+            centeredSlides: false,
+            spaceBetween: 20,
+        }
+    };
+    
+    // --- A. [NEW] About Section Slider ---
+    // 이미지 2개가 부드럽게 교체되는 슬라이더입니다.
+    new Swiper('.about-slider', {
+        loop: true,
+        effect: 'fade', // 부드럽게 겹치며 바뀌는 효과
+        fadeEffect: { crossFade: true },
+        autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+        },
+        pagination: {
+            el: '.about-slider .swiper-pagination',
+            clickable: true,
+        },
+    });
+    
+    // --- A. Advisor Slider (Principal Investigator) ---
+    const advisorSliderEl = document.querySelector('.advisor-slider');
+    new Swiper(advisorSliderEl, {
+        observer: true,
+        observeParents: true,
+        watchOverflow: true,
+        
+        // [핵심] 모바일 설정
+        loop: false,
+        slidesPerView: 2,        // 모바일: 2장씩 보여줌
+        centeredSlides: false,    // 그룹 정렬 (빈 공간 없음)
+        centerInsufficientSlides: true,
+        spaceBetween: 15,
+        
+        pagination: {
+          el: advisorSliderEl.querySelector('.swiper-pagination'),
+          clickable: true,
+        },
+        navigation: {
+          nextEl: advisorSliderEl.parentElement.querySelector('.swiper-button-next'),
+          prevEl: advisorSliderEl.parentElement.querySelector('.swiper-button-prev'),
+        },
+        
+        // [PC 설정 유지] 901px 이상에서는 4열
+        breakpoints: {
+            901: {
+                slidesPerView: 4,
+                centeredSlides: false,
+                centerInsufficientSlides: true,
+                spaceBetween: 20,
+            }
+        }
+    });
+
+    // --- B. Member Slider (Loop TRUE) ---
+    const memberSliderEl = document.querySelector('.member-slider');
+    new Swiper(memberSliderEl, {
+        observer: true,
+        observeParents: true,
+
+        loop: true,              
+        autoplay: {              
+          delay: 3000,
+          disableOnInteraction: false,
+          pauseOnMouseEnter: true,
+        },
+
+        // 모바일: 중앙 정렬 (Loop니까 중앙이 자연스러움)
+        centeredSlides: true, 
+        slidesPerView: 'auto',
+        spaceBetween: 20,
+        centerInsufficientSlides: true,
+        
+        // ★ [수정됨] 여기도 grid 설정 삭제!
+
+        pagination: {
+          el: memberSliderEl.querySelector('.swiper-pagination'),
+          clickable: true,
+        },
+        navigation: {
+          nextEl: memberSliderEl.parentElement.querySelector('.swiper-button-next'),
+          prevEl: memberSliderEl.parentElement.querySelector('.swiper-button-prev'),
+        },
+        breakpoints: pcBreakpoint
+    });
+
+    // --- C. Media Slider ---
+    const mediaSliderEl = document.querySelector('.media-slider');
+    
+    new Swiper(mediaSliderEl, {
+      observer: true,
+      observeParents: true,
+      watchOverflow: true,
+    
+      /* ★ width는 CSS에 맡김 */
+      slidesPerView: 'auto',
+    
+      /* 카드 간 간격 */
+      spaceBetween: 20,
+    
+      /* 모바일에서 중앙 정렬 */
+      centeredSlides: true,
+    
+      /* 슬라이드 반복 X */
+      loop: false,
+
+      /* 터치/스와이프 반응 개선 */
+      touchStartPreventDefault: false,
+      passiveListeners: false,
+      threshold: 5,                // 5px 이상 움직여야 스와이프 인식 (오작동 방지)
+      touchRatio: 1.5,             // 터치 감도 높임
+      shortSwipes: true,           // 짧은 스와이프도 인식
+      longSwipesRatio: 0.3,        // 30%만 넘겨도 다음 슬라이드로 이동
+      touchAngle: 45,              // 45도 이내 터치는 스와이프로 인식
+      grabCursor: true,            // PC에서 드래그 커서 표시
+      touchEventsTarget: 'wrapper', // wrapper 전체가 터치 영역
+
+      pagination: {
+        el: mediaSliderEl.querySelector('.swiper-pagination'),
+        clickable: true,
+      },
+
+      navigation: {
+        nextEl: mediaSliderEl.querySelector('.swiper-button-next'),
+        prevEl: mediaSliderEl.querySelector('.swiper-button-prev'),
+      },
+
+      /* ★ PC 기준 */
+      breakpoints: {
+        901: {
+          centeredSlides: false,
+          spaceBetween: 24,
+        }
+      }
+    });
+
+    // --- 오버레이 탭 → 영상 컨트롤 활성화 ---
+    document.querySelectorAll('.swipe-overlay').forEach(overlay => {
+      let startX, startY, startTime;
+
+      overlay.addEventListener('touchstart', e => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        startTime = Date.now();
+      }, { passive: true });
+
+      overlay.addEventListener('touchend', e => {
+        const dx = Math.abs(e.changedTouches[0].clientX - startX);
+        const dy = Math.abs(e.changedTouches[0].clientY - startY);
+        const dt = Date.now() - startTime;
+
+        // 짧은 탭(이동 적고 300ms 이내)이면 오버레이 숨기고 영상 조작 가능
+        if (dx < 10 && dy < 10 && dt < 300) {
+          overlay.style.display = 'none';
+          // 3초 후 오버레이 복원 (스와이프 다시 가능하게)
+          setTimeout(() => { overlay.style.display = ''; }, 3000);
+        }
+      }, { passive: true });
+
+      // PC: 더블클릭으로 오버레이 해제
+      overlay.addEventListener('dblclick', () => {
+        overlay.style.display = 'none';
+        setTimeout(() => { overlay.style.display = ''; }, 3000);
+      });
+    });
+  </script>
+</body>
+</html>
